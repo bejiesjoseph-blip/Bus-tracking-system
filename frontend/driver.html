@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Driver View - Rural Bus Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f2f4f'/><rect x='7.5' y='7' width='17' height='13' rx='3' fill='none' stroke='%230f9d8f' stroke-width='2'/><path d='M7.5 13.5h17' stroke='%230f9d8f' stroke-width='2'/><circle cx='11.5' cy='23.5' r='2.3' fill='%23dfe9f5'/><circle cx='20.5' cy='23.5' r='2.3' fill='%23dfe9f5'/></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <script src="js/icons.js"></script>
+  <header>
+    <a class="brand" href="index.html" aria-label="Rural Bus Tracker home">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg></span>
+      <span class="brand-text">
+        <strong>Rural Bus Tracker</strong>
+        <small data-i18n="driverView">Driver View</small>
+      </span>
+    </a>
+    <div class="header-right">
+      <select class="lang-select" id="langSelect">
+        <option value="en">English</option>
+        <option value="ta">தமிழ்</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+      <span class="status" id="connectionStatus">Idle</span>
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode"></button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- ===== LOGIN / REGISTER (shown until authenticated) ===== -->
+    <div class="card login-box" id="authCard">
+      <div class="login-tabs">
+        <button type="button" class="active" id="tabLogin" data-i18n="login">Log In</button>
+        <button type="button" id="tabRegister" data-i18n="register">Register</button>
+      </div>
+
+      <div id="loginForm">
+        <label class="field-label" data-i18n="username">Username</label>
+        <input type="text" id="loginUsername" placeholder="murugan" />
+        <label class="field-label" data-i18n="password">Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" />
+        <div style="margin-top:16px;">
+          <button id="loginBtn" style="width:100%"><span data-i18n="loginBtn">Log In</span></button>
+        </div>
+      </div>
+
+      <div id="registerForm" style="display:none;">
+        <label class="field-label" data-i18n="fullName">Full Name</label>
+        <input type="text" id="regFullName" placeholder="Your name" />
+        <label class="field-label" data-i18n="username">Username</label>
+        <input type="text" id="regUsername" placeholder="Choose a username" />
+        <label class="field-label" data-i18n="password">Password</label>
+        <input type="password" id="regPassword" placeholder="Choose a password" />
+        <div style="margin-top:16px;">
+          <button id="registerBtn" style="width:100%"><span data-i18n="registerBtn">Create Account</span></button>
+        </div>
+      </div>
+
+      <p class="error-msg" id="authError"></p>
+
+      <div class="hint-box">
+        New here? Choose <strong>Register</strong> to create your driver account.
+        The name passengers see on the map comes from that account.
+      </div>
+    </div>
+
+    <!-- ===== TRIP CONTROLS (shown after authentication) ===== -->
+    <div id="tripSection" style="display:none;">
+
+      <div class="session-bar">
+        <span>
+          <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
+          <strong id="sessionName"></strong><span class="badge-role" id="sessionRole"></span>
+        </span>
+        <button class="ghost" id="logoutBtn"><svg class="icon" aria-hidden="true"><use href="#i-log-out"/></svg> <span data-i18n="logout">Log Out</span></button>
+      </div>
+
+      <div class="card">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg> <span data-i18n="tripSetup">Trip Setup</span></h3>
+
+        <label class="field-label" data-i18n="busId">Bus ID</label>
+        <input type="text" id="busId" placeholder="e.g. TN-BUS-101" value="TN-BUS-101" style="width:100%" />
+
+        <label class="field-label" data-i18n="route">Route</label>
+        <select id="routeSelect" style="width:100%"></select>
+
+        <label class="field-label" data-i18n="currentOccupancy">Current Occupancy</label>
+        <div class="occupancy-select">
+          <button type="button" class="occ-btn active" data-value="low"><span class="dot dot-low"></span> Low</button>
+          <button type="button" class="occ-btn" data-value="medium"><span class="dot dot-medium"></span> Medium</button>
+          <button type="button" class="occ-btn" data-value="high"><span class="dot dot-high"></span> Full</button>
+        </div>
+
+        <div class="toggle-switch">
+          <input type="checkbox" id="autoDetectToggle" checked />
+          <label for="autoDetectToggle" data-i18n="autoDetect">Auto-detect trip start/stop</label>
+        </div>
+        <p class="muted" style="margin-top:8px;">
+          When on, sharing starts automatically once the bus is moving, and
+          stops automatically after a few minutes stationary. You can also
+          use the manual buttons below anytime.
+        </p>
+
+        <div style="margin-top: 16px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="startBtn"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span data-i18n="startSharing">Start Sharing Location</span></button>
+          <button id="stopBtn" class="stop" disabled><svg class="icon" aria-hidden="true"><use href="#i-square"/></svg> <span data-i18n="stopTrip">Stop Trip</span></button>
+        </div>
+        <p class="muted" id="permissionNote">
+          You'll be asked to allow location access in your browser. Keep this tab open while driving.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg> Live Status</h3>
+        <div class="trip-stats">
+          <div class="trip-stat"><div class="val" id="tripTime">00:00</div><div class="lbl" data-i18n="tripTime">Trip Time</div></div>
+          <div class="trip-stat"><div class="val" id="tripDistance">0.0 km</div><div class="lbl" data-i18n="distance">Distance</div></div>
+          <div class="trip-stat"><div class="val" id="tripSpeed">0 km/h</div><div class="lbl" data-i18n="speed">Speed</div></div>
+        </div>
+        <p id="currentLocation" class="muted">Not sharing yet.</p>
+        <div class="driver-log" id="log"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer><a href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> <span data-i18n="backHome">Back to home</span></a></footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/driver.js"></script>
+</body>
+</html>

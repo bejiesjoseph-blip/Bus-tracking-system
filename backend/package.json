@@ -1,0 +1,19 @@
+{
+  "name": "rural-bus-tracker-backend",
+  "version": "2.0.0",
+  "description": "Backend server for Rural Bus Tracking System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "simulate": "node simulator.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.22.3",
+    "socket.io": "^4.8.4"
+  }
+}

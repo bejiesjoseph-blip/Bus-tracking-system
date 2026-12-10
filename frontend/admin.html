@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Rural Bus Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f2f4f'/><rect x='7.5' y='7' width='17' height='13' rx='3' fill='none' stroke='%230f9d8f' stroke-width='2'/><path d='M7.5 13.5h17' stroke='%230f9d8f' stroke-width='2'/><circle cx='11.5' cy='23.5' r='2.3' fill='%23dfe9f5'/><circle cx='20.5' cy='23.5' r='2.3' fill='%23dfe9f5'/></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <script src="js/icons.js"></script>
+  <header>
+    <a class="brand" href="index.html" aria-label="Rural Bus Tracker home">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg></span>
+      <span class="brand-text">
+        <strong>Rural Bus Tracker</strong>
+        <small data-i18n="adminView">Admin Dashboard</small>
+      </span>
+    </a>
+    <div class="header-right">
+      <span class="status" id="connectionStatus">Idle</span>
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode"></button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- ===== LOGIN (admin only) ===== -->
+    <div class="card login-box" id="authCard">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> <span data-i18n="login">Log In</span></h3>
+      <label class="field-label" data-i18n="username">Username</label>
+      <input type="text" id="loginUsername" placeholder="admin" />
+      <label class="field-label" data-i18n="password">Password</label>
+      <input type="password" id="loginPassword" placeholder="••••••••" />
+      <div style="margin-top:16px;">
+        <button id="loginBtn" style="width:100%"><span data-i18n="loginBtn">Log In</span></button>
+      </div>
+      <p class="error-msg" id="authError"></p>
+      <div class="hint-box">Authorized transport authority staff only.</div>
+    </div>
+
+    <!-- ===== DASHBOARD (shown after admin login) ===== -->
+    <div id="dashboard" style="display:none;">
+
+      <div class="session-bar">
+        <span>
+          <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
+          <strong id="sessionName"></strong><span class="badge-role">admin</span>
+        </span>
+        <button class="ghost" id="logoutBtn"><svg class="icon" aria-hidden="true"><use href="#i-log-out"/></svg> <span data-i18n="logout">Log Out</span></button>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-box"><div class="stat-value" id="statActiveBuses">0</div><div class="stat-label">Active Buses</div></div>
+        <div class="stat-box"><div class="stat-value" id="statConnectedClients">0</div><div class="stat-label">Connected Clients</div></div>
+        <div class="stat-box"><div class="stat-value" id="statUptime">0m</div><div class="stat-label">Server Uptime</div></div>
+        <div class="stat-box"><div class="stat-value" id="statTotalDrivers">0</div><div class="stat-label">Registered Drivers</div></div>
+      </div>
+
+      <div class="admin-grid">
+        <div class="card">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg> Live Buses</h3>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="busTable">
+              <thead><tr><th>Bus ID</th><th>Driver</th><th>Route</th><th>Speed</th><th>Occupancy</th><th>Updated</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg> Routes</h3>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="routeTable">
+              <thead><tr><th>Route</th><th>Stops</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Registered Drivers</h3>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="driverTable">
+              <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Joined</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg> Recent Shift Handoffs</h3>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="handoffTable">
+              <thead><tr><th>Bus ID</th><th>From</th><th>To</th><th>Time</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg> Recent Trips</h3>
+        <div style="overflow-x:auto;">
+          <table class="data-table" id="tripTable">
+            <thead><tr><th>Bus ID</th><th>Driver</th><th>Route</th><th>Started</th><th>Ended</th><th>Distance</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer><a href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> <span data-i18n="backHome">Back to home</span></a></footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

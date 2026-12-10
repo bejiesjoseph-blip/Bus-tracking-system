@@ -1,0 +1,16 @@
+.git
+.gitignore
+node_modules
+**/node_modules
+backend/data/store.json
+backend/data/*.tmp
+npm-debug.log*
+.env
+.env.*
+coverage
+dist
+build
+.vscode
+.idea
+.DS_Store
+README.md

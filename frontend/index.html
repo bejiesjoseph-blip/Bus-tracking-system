@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rural Bus Tracker — Live rural transit tracking</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f2f4f'/><rect x='7.5' y='7' width='17' height='13' rx='3' fill='none' stroke='%230f9d8f' stroke-width='2'/><path d='M7.5 13.5h17' stroke='%230f9d8f' stroke-width='2'/><circle cx='11.5' cy='23.5' r='2.3' fill='%23dfe9f5'/><circle cx='20.5' cy='23.5' r='2.3' fill='%23dfe9f5'/></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <script src="js/icons.js"></script>
+  <header>
+    <a class="brand" href="index.html" aria-label="Rural Bus Tracker home">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg></span>
+      <span class="brand-text">
+        <strong>Rural Bus Tracker</strong>
+        <small data-i18n="landingTagline">Live rural transit tracking</small>
+      </span>
+    </a>
+    <nav class="header-nav">
+      <a href="passenger.html" data-i18n="passengerView">Passenger View</a>
+      <a href="driver.html" data-i18n="driverView">Driver View</a>
+      <a href="admin.html" data-i18n="adminView">Admin Dashboard</a>
+      <a href="sms.html">SMS</a>
+    </nav>
+    <div class="header-right">
+      <select class="lang-select" id="langSelect">
+        <option value="en">English</option>
+        <option value="ta">தமிழ்</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode"></button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg> Real-time GPS tracking</span>
+      <h1 data-i18n="welcomeHero">Know exactly when your bus arrives</h1>
+      <p data-i18n="welcomeSub">Live GPS tracking for rural bus routes — built for passengers and drivers, no app install required.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="passenger.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg>
+          <span data-i18n="passengerView">Passenger View</span>
+        </a>
+        <a class="btn btn-outline" href="driver.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-log-in"/></svg>
+          <span data-i18n="driverView">Driver View</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Built for every part of the journey</h2>
+      <p>One system for passengers, drivers, and the transport authority.</p>
+    </div>
+
+    <div class="landing-links">
+      <a href="passenger.html" class="role-card">
+        <span class="role-icon"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg></span>
+        <span class="role-text">
+          <strong data-i18n="passengerView">Passenger View</strong>
+          <span data-i18n="passengerCardDesc">Track buses live on the map, see ETAs to your stop</span>
+        </span>
+      </a>
+      <a href="driver.html" class="role-card secondary">
+        <span class="role-icon"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg></span>
+        <span class="role-text">
+          <strong data-i18n="driverView">Driver View</strong>
+          <span data-i18n="driverCardDesc">Share your live location with waiting passengers</span>
+        </span>
+      </a>
+      <a href="admin.html" class="role-card tertiary">
+        <span class="role-icon"><svg class="icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg></span>
+        <span class="role-text">
+          <strong data-i18n="adminView">Admin Dashboard</strong>
+          <span data-i18n="adminCardDesc">System overview for the transport authority</span>
+        </span>
+      </a>
+      <a href="sms.html" class="role-card quaternary">
+        <span class="role-icon"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg></span>
+        <span class="role-text">
+          <strong>SMS / Offline Fallback</strong>
+          <span>For passengers without a smartphone — send a text, get a reply</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="card callout" style="margin-top: 22px;">
+      <span class="callout-icon"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></span>
+      <div>
+        <h3>How it works</h3>
+        <p class="muted">
+          Drivers share their live GPS position from the driver app. Passengers
+          watch the buses move on the map with up-to-date ETAs, and the
+          transport authority monitors every trip from the admin dashboard.
+        </p>
+        <p class="muted" style="margin-bottom: 0;">
+          No smartphone? Passengers can text the service from any basic phone
+          and get live status or the next scheduled arrival by reply.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="brand" style="justify-content:center; color: var(--muted);">
+      <span class="brand-mark" style="width:28px;height:28px;border-radius:8px;box-shadow:none;">
+        <svg class="icon" style="width:16px;height:16px;" aria-hidden="true"><use href="#i-bus"/></svg>
+      </span>
+      <span style="font-weight:600;">Rural Bus Tracker</span>
+    </div>
+    <p style="margin:8px 0 0;">Live tracking for rural bus routes.</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
+</body>
+</html>

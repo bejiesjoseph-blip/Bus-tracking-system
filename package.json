@@ -1,0 +1,17 @@
+{
+  "name": "rural-bus-tracker",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Real-time rural bus tracking for passengers, drivers and transport authorities",
+  "workspaces": [
+    "backend"
+  ],
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "simulate": "node backend/simulator.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

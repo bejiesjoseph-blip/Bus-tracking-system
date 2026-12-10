@@ -1,0 +1,82 @@
+[
+  {
+    "id": "route1",
+    "name": "Route 1: Kavalur Village - Ponneri Town",
+    "color": "#e63946",
+    "scheduleTimes": ["06:30", "09:00", "11:30", "14:00", "16:30", "19:00"],
+    "stops": [
+      { "id": "r1s1", "name": "Kavalur Village", "lat": 13.3350, "lng": 80.0450, "offsetMinutes": 0 },
+      { "id": "r1s2", "name": "Perambakkam Crossroad", "lat": 13.3120, "lng": 80.0680, "offsetMinutes": 12 },
+      { "id": "r1s3", "name": "Vadakuppattu", "lat": 13.2870, "lng": 80.0870, "offsetMinutes": 24 },
+      { "id": "r1s4", "name": "Ponneri Bus Stand", "lat": 13.3350, "lng": 80.1930, "offsetMinutes": 45 }
+    ],
+    "path": [
+      [13.3350, 80.0450], [13.3200, 80.0600], [13.3120, 80.0680], [13.3000, 80.0780],
+      [13.2870, 80.0870], [13.3000, 80.1200], [13.3150, 80.1600], [13.3350, 80.1930]
+    ]
+  },
+  {
+    "id": "route2",
+    "name": "Route 2: Thiruvallur - Uthukottai",
+    "color": "#1d3557",
+    "scheduleTimes": ["07:00", "09:30", "12:00", "14:30", "17:00"],
+    "stops": [
+      { "id": "r2s1", "name": "Thiruvallur Bus Stand", "lat": 13.1430, "lng": 79.9080, "offsetMinutes": 0 },
+      { "id": "r2s2", "name": "Manavalanagar", "lat": 13.1950, "lng": 79.8900, "offsetMinutes": 10 },
+      { "id": "r2s3", "name": "Ellapuram", "lat": 13.2450, "lng": 79.8600, "offsetMinutes": 22 },
+      { "id": "r2s4", "name": "Uthukottai Town", "lat": 13.2830, "lng": 79.8420, "offsetMinutes": 35 }
+    ],
+    "path": [
+      [13.1430, 79.9080], [13.1700, 79.9000], [13.1950, 79.8900], [13.2200, 79.8750],
+      [13.2450, 79.8600], [13.2650, 79.8500], [13.2830, 79.8420]
+    ]
+  },
+  {
+    "id": "route3",
+    "name": "Route 3: Gummidipoondi - Thiruvallur",
+    "color": "#2a9d8f",
+    "scheduleTimes": ["06:45", "09:15", "11:45", "15:00", "18:15"],
+    "stops": [
+      { "id": "r3s1", "name": "Gummidipoondi Bus Stand", "lat": 13.4060, "lng": 80.1020, "offsetMinutes": 0 },
+      { "id": "r3s2", "name": "Kannigaipair", "lat": 13.3700, "lng": 80.0500, "offsetMinutes": 15 },
+      { "id": "r3s3", "name": "Periyapalayam", "lat": 13.3100, "lng": 80.0100, "offsetMinutes": 30 },
+      { "id": "r3s4", "name": "Thiruvallur Bus Stand", "lat": 13.1430, "lng": 79.9080, "offsetMinutes": 55 }
+    ],
+    "path": [
+      [13.4060, 80.1020], [13.3900, 80.0800], [13.3700, 80.0500], [13.3400, 80.0300],
+      [13.3100, 80.0100], [13.2400, 79.9600], [13.1900, 79.9300], [13.1430, 79.9080]
+    ]
+  },
+  {
+    "id": "route4",
+    "name": "Route 4: Sriperumbudur - Kanchipuram",
+    "color": "#8338ec",
+    "scheduleTimes": ["07:15", "10:00", "12:30", "15:15", "18:00"],
+    "stops": [
+      { "id": "r4s1", "name": "Sriperumbudur Bus Stand", "lat": 12.9680, "lng": 79.9430, "offsetMinutes": 0 },
+      { "id": "r4s2", "name": "Mappedu", "lat": 12.9500, "lng": 79.8600, "offsetMinutes": 14 },
+      { "id": "r4s3", "name": "Walajabad", "lat": 12.9200, "lng": 79.7600, "offsetMinutes": 30 },
+      { "id": "r4s4", "name": "Kanchipuram Bus Stand", "lat": 12.8330, "lng": 79.7040, "offsetMinutes": 50 }
+    ],
+    "path": [
+      [12.9680, 79.9430], [12.9600, 79.9000], [12.9500, 79.8600], [12.9350, 79.8100],
+      [12.9200, 79.7600], [12.8800, 79.7300], [12.8330, 79.7040]
+    ]
+  },
+  {
+    "id": "route5",
+    "name": "Route 5: Chengalpattu - Mahabalipuram",
+    "color": "#f4a261",
+    "scheduleTimes": ["06:30", "08:45", "11:15", "13:45", "16:30", "19:00"],
+    "stops": [
+      { "id": "r5s1", "name": "Chengalpattu Bus Stand", "lat": 12.6920, "lng": 79.9770, "offsetMinutes": 0 },
+      { "id": "r5s2", "name": "Thirukazhukundram", "lat": 12.6100, "lng": 80.0550, "offsetMinutes": 18 },
+      { "id": "r5s3", "name": "Kadapakkam", "lat": 12.5700, "lng": 80.1200, "offsetMinutes": 32 },
+      { "id": "r5s4", "name": "Mahabalipuram Bus Stand", "lat": 12.6208, "lng": 80.1929, "offsetMinutes": 48 }
+    ],
+    "path": [
+      [12.6920, 79.9770], [12.6500, 80.0200], [12.6100, 80.0550], [12.5900, 80.0900],
+      [12.5700, 80.1200], [12.5900, 80.1550], [12.6208, 80.1929]
+    ]
+  }
+]
